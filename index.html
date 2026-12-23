@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stubborn Balls — Tilt Ball Maze</title>
-<meta name="description" content="Stubborn Balls is a tilt ball maze puzzle for Android. Tilt the board and coax every ball into its hole. Join the beta and get the game now.">
+<meta name="description" content="Stubborn Balls is a tilt ball maze puzzle for iPhone and Android. Tilt the board and coax every ball into its hole. Free on the App Store, and in beta on Google Play.">
 <meta property="og:title" content="Stubborn Balls — Tilt Ball Maze">
-<meta property="og:description" content="Tilt the board. Coax every ball into its hole. Join the Android beta.">
+<meta property="og:description" content="Tilt the board. Coax every ball into its hole. Free on the App Store and Google Play.">
 <meta property="og:image" content="https://stubbornballs.scrolltrace.in/img/shot1.jpg">
 <meta name="theme-color" content="#06061a">
 <link rel="icon" href="img/icon.png">
@@ -67,6 +67,17 @@ h1{margin:0;font:600 clamp(48px,10.5vw,124px)/.92 var(--display);letter-spacing:
 .tap{position:absolute;left:59%;top:8.5%;padding:5px 10px;border-radius:99px;background:#ff3d6e;color:#fff;font:600 12px/1 var(--text);white-space:nowrap}
 @keyframes ring{50%{box-shadow:0 0 0 10px rgba(255,61,110,0)}}
 .again{display:grid;justify-items:center;padding-top:44px}
+.sheet p a,.how>p a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.pick{margin:0;font-size:14px;color:var(--faint);letter-spacing:.01em}
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(460px,100%)}
+.store{position:relative;display:flex;align-items:center;gap:12px;padding:14px 18px 14px 14px;border-radius:22px;text-align:left;text-decoration:none;color:var(--fg);cursor:pointer;font:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 48px rgba(40,30,140,.35);transition:transform .2s,box-shadow .2s,border-color .2s}
+.store:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 24px 60px rgba(80,70,240,.45)}
+.store .ico{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--fg);color:var(--ink)}
+.store .ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.store.and .ico svg{fill:currentColor;stroke:none}
+.store small{display:block;font-size:11.5px;color:var(--faint);letter-spacing:.02em}.store b{display:block;font:600 17px/1.2 var(--display);letter-spacing:-.01em}
+.store.hint{border-color:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 3px rgba(141,160,255,.35),0 22px 56px rgba(80,70,240,.5)}
+@media(max-width:420px){.stores{grid-template-columns:1fr}.store{padding:13px 16px 13px 12px}}
 footer{position:relative;z-index:2;padding:26px 20px 44px;text-align:center;font-size:13px;color:var(--faint)}footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--fg)}
 /* sign-up sheet */
 .veil{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:18px;background:rgba(3,3,16,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -92,20 +103,24 @@ footer{position:relative;z-index:2;padding:26px 20px 44px;text-align:center;font
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <canvas id="field" aria-hidden="true"></canvas>
-<nav class="glass"><a class="brand" href="#"><img src="img/icon.png" alt="">Stubborn Balls</a><button class="chip" data-join>Join the beta</button></nav>
+<nav class="glass"><a class="brand" href="#"><img src="img/icon.png" alt="">Stubborn Balls</a><a class="chip" href="#get">Get the game</a></nav>
 <main>
   <section class="hero">
     <span class="eyebrow glass"><i></i>Tilt Ball Maze</span>
     <h1>Stubborn<br>Balls</h1>
     <p class="lede">Tilt the board. Coax every ball into its hole. They won't go quietly.</p>
-    <button class="cta" data-join><span><b>Get the game now</b><small>(join the beta testing)</small></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-    <div class="meta"><span>Free on Android</span><span>240+ puzzles</span><span>No ads</span></div>
+    <p class="pick" id="get">Get the game. Pick your phone:</p>
+    <div class="stores">
+      <a class="store ios" href="https://apps.apple.com/app/id6850232862" target="_blank" rel="noopener" data-store="ios"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span><small>iPhone · free</small><b>App Store</b></span></a>
+      <button class="store and" data-join data-store="android"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 4.5l12 7.5-12 7.5z"/></svg></span><span><small>Android · join the beta</small><b>Google Play</b></span></button>
+    </div>
+    <div class="meta"><span>Free on iPhone and Android</span><span>300 levels</span><span>No ads</span></div>
   </section>
   <section class="how" id="how">
-    <h2>Four steps to play</h2>
-    <p>The beta runs through Google Play, so it installs and updates like any other app.</p>
+    <h2>On Android? Four steps to play</h2>
+    <p>On iPhone, just <a target="_blank" rel="noopener" href="https://apps.apple.com/app/id6850232862">download it from the App Store</a>. On Android the game is in beta on Google Play, so it takes four quick steps, then installs and updates like any other app.</p>
     <div class="steps">
-      <div class="step glass"><em>01</em><b>Sign up</b><span>Tap “Get the game now” and leave your first name and Google account email.</span></div>
+      <div class="step glass"><em>01</em><b>Sign up</b><span>Tap “Google Play” and leave your first name and Google account email.</span></div>
       <div class="step glass"><em>02</em><b>Join the group</b><span>We open our Google Group. Press <b style="display:inline;font:inherit;color:var(--fg)">Join group</b> at the top.</span></div>
       <div class="step glass"><em>03</em><b>Become a tester</b><span>Open <a target="_blank" rel="noopener" href="https://play.google.com/apps/testing/com.baadalalwani.marblehush">the tester page</a> and tap “Become a tester”.</span></div>
       <div class="step glass"><em>04</em><b>Install</b><span>Download it from <a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.baadalalwani.marblehush">Google Play</a> and start rolling.</span></div>
@@ -114,7 +129,10 @@ footer{position:relative;z-index:2;padding:26px 20px 44px;text-align:center;font
       <div><h3>Step 2 looks like this</h3><p>Google's page says “You don't have permission to access this content”. That's normal and only refers to messages. The button you want is <b style="color:var(--fg)">Join group</b>, next to the group's name at the top left.</p></div>
       <div class="shotwrap"><img src="img/join-group.png" width="1400" height="400" loading="lazy" alt="The Google Group page for Stubborn Balls beta testers, with the Join group button next to the group name at the top left"><span class="ring"></span><span class="tap">Tap here</span></div>
     </div>
-    <div class="again"><button class="cta" data-join><span><b>Get the game now</b><small>(join the beta testing)</small></span><span class="go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
+    <div class="again"><div class="stores wide2">
+      <a class="store ios" href="https://apps.apple.com/app/id6850232862" target="_blank" rel="noopener" data-store="ios"><span class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span><small>iPhone · free</small><b>App Store</b></span></a>
+      <button class="store and" data-join data-store="android"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 4.5l12 7.5-12 7.5z"/></svg></span><span><small>Android · join the beta</small><b>Google Play</b></span></button>
+    </div></div>
   </section>
 </main>
 <footer><a href="privacy">Privacy</a> &nbsp;·&nbsp; <a href="terms">Terms</a> &nbsp;·&nbsp; © 2026 Stubborn Balls<br><span style="display:inline-block;margin-top:8px">A <a href="https://scrolltrace.in/">ScrollTrace Studios</a> game by <a href="https://scrolltrace.in/badal-lalwani/">Badal Lalwani</a></span></footer>
@@ -122,8 +140,8 @@ footer{position:relative;z-index:2;padding:26px 20px 44px;text-align:center;font
   <form class="sheet glass" id="join" novalidate>
     <button type="button" class="x" id="close" aria-label="Close">×</button>
     <div id="ask">
-      <h3>Join the beta</h3>
-      <p>Free on Android. Tell us where to find you and we'll take you to the download.</p>
+      <h3>Join the Android beta</h3>
+      <p>Free on Google Play. Tell us where to find you and we'll take you to the download. On iPhone? <a href="https://apps.apple.com/app/id6850232862" target="_blank" rel="noopener">Get it on the App Store</a> instead.</p>
       <label>First name<input name="name" autocomplete="given-name" maxlength="60" required></label>
       <label>Google account email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
       <input name="sb_trap" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore class="hp" aria-hidden="true">
@@ -211,6 +229,8 @@ const veil=document.getElementById('veil'),form=document.getElementById('join'),
 const show=()=>{veil.hidden=false;try{if(localStorage.getItem('sb-joined')){ask.hidden=true;next.hidden=false}else form.name.focus()}catch(e){form.name.focus()}};
 const ask=document.getElementById('ask'),next=document.getElementById('next');
 document.querySelectorAll('[data-join]').forEach(b=>b.addEventListener('click',show));
+{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  if(ios||and)document.querySelectorAll('.stores').forEach(w=>{const mine=w.querySelector(ios?'.ios':'.and');mine.classList.add('hint');w.prepend(mine)})}
 document.getElementById('close').onclick=()=>veil.hidden=true;
 veil.addEventListener('click',e=>{if(e.target===veil)veil.hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')veil.hidden=true});
 form.sb_trap.addEventListener('keydown',()=>{form.sb_trap.dataset.typed='1'});
