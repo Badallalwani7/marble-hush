@@ -1,8 +1,8 @@
 # Stubborn Balls — Privacy Policy
 
-_Last updated: 17 November 2026_
+_Last updated: 24 December 2026_
 
-Stubborn Balls is a single-player puzzle game. It has no accounts, no ads and no in-app purchases, and it never asks for your name, email address, contacts, photos or location.
+Stubborn Balls is a single-player puzzle game. It has no accounts and no in-app purchases, and it never asks for your name, email address, contacts, photos or location. From version 1.5.0 it is free with ads, shown by Google AdMob as described below.
 
 ## What the game collects
 
@@ -14,7 +14,25 @@ Stubborn Balls is a single-player puzzle game. It has no accounts, no ads and no
 - device model, operating-system version, language and country-level region
 - app version, session length and first-open time
 
-This data is not linked to your name or contact details, is not used for advertising, and is not sold. Google processes it on our behalf under its own terms: https://firebase.google.com/support/privacy
+This analytics data is not linked to your name or contact details, is not used for advertising, and is not sold. Google processes it on our behalf under its own terms: https://firebase.google.com/support/privacy
+
+## Ads (Google AdMob)
+
+From version 1.5.0 the game shows ads from Google AdMob in two places: a short video you can choose to watch for a reward (extra time, bringing a lost ball back, or a spare ball), and an occasional full-screen ad between levels after a win. Ads are never shown in the first 12 levels or on the daily board, and only family-friendly (G-rated) ads are requested.
+
+To show and measure ads, the Google Mobile Ads SDK collects data on Google's behalf, including:
+
+- your device's advertising identifier (IDFA on iPhone, Advertising ID on Android), only where you allow it
+- IP address, which Google uses to estimate general location (country or city)
+- device and app information, and ad interactions such as views and taps, used for ad delivery, frequency limits, fraud prevention and reporting
+
+**Your choices about ads:**
+
+- **iPhone:** the app asks whether it may track you across other apps. If you choose "Ask App Not to Track", no advertising identifier is shared and you see non-personalised ads. You can change this any time in Settings → Privacy & Security → Tracking.
+- **Android:** you can reset or delete your Advertising ID in Settings → Google → Ads (or Settings → Privacy → Ads).
+- **In the EEA, the UK and Switzerland** the app shows Google's consent form before any ad is requested. You can change your choice later from **Privacy & ad choices** in the game's Collection screen.
+
+Google's use of this data is described at https://policies.google.com/technologies/partner-sites and in Google's privacy policy, https://policies.google.com/privacy
 
 ## The website's beta sign-up
 
@@ -22,8 +40,7 @@ If you join the beta through our website, we keep the first name and email addre
 
 ## What the game does not do
 
-- No advertising identifiers are used and no ads are shown.
-- No data is shared with advertisers or data brokers.
+- Apart from the ad data Google AdMob collects as described above, no data is shared with advertisers, and none is sold to data brokers.
 - The motion sensor, camera, microphone and location are not used.
 
 ## Children
